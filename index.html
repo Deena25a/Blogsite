@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogSite - Share Your Thoughts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><i class="fas fa-blog"></i> BlogSite</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">Categories</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Contact</a>
+                <div class="nav-auth">
+                    <button id="loginBtn" class="btn btn-outline">Login</button>
+                    <button id="registerBtn" class="btn btn-primary">Register</button>
+                    <div id="userMenu" class="user-menu hidden">
+                        <span id="userName"></span>
+                        <div class="dropdown">
+                            <a href="#" id="dashboardLink" class="dropdown-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="#" id="logoutBtn" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Share Your Thoughts With The World</h1>
+                <p class="hero-description">A modern blogging platform with interactive comments, real-time updates, and a vibrant community.</p>
+                <div class="hero-actions">
+                    <button id="createPostBtn" class="btn btn-primary btn-large">Create a Post</button>
+                    <button class="btn btn-outline btn-large">Explore Blogs</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Blog Posts Section -->
+                <section class="blog-section">
+                    <div class="section-header">
+                        <h2>Latest Blog Posts</h2>
+                        <div class="filter-options">
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="technology">Technology</option>
+                                <option value="lifestyle">Lifestyle</option>
+                                <option value="travel">Travel</option>
+                                <option value="food">Food</option>
+                            </select>
+                            <select id="sortFilter">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="popular">Most Popular</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-grid" id="blogGrid">
+                        <!-- Blog posts will be dynamically loaded here -->
+                    </div>
+                    
+                    <div class="load-more">
+                        <button id="loadMoreBtn" class="btn btn-outline">Load More Posts</button>
+                    </div>
+                </section>
+                
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-widget">
+                        <h3>Search Blog</h3>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search posts...">
+                            <button id="searchBtn"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="#" data-category="technology">Technology <span>12</span></a></li>
+                            <li><a href="#" data-category="lifestyle">Lifestyle <span>8</span></a></li>
+                            <li><a href="#" data-category="travel">Travel <span>5</span></a></li>
+                            <li><a href="#" data-category="food">Food <span>7</span></a></li>
+                            <li><a href="#" data-category="health">Health <span>4</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Popular Posts</h3>
+                        <div class="popular-posts">
+                            <!-- Popular posts will be dynamically loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Subscribe</h3>
+                        <p>Get the latest posts delivered to your inbox</p>
+                        <div class="subscribe-form">
+                            <input type="email" placeholder="Your email address">
+                            <button class="btn btn-primary">Subscribe</button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Authentication Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to Your Account</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </form>
+                <div class="auth-divider">
+                    <span>Or continue with</span>
+                </div>
+                <div class="social-auth">
+                    <button class="btn btn-social btn-google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="btn btn-social btn-facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+                <div class="auth-switch">
+                    Don't have an account? <a href="#" id="switchToRegister">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create an Account</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirm Password</label>
+                        <input type="password" id="registerConfirmPassword" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+                <div class="auth-divider">
+                    <span>Or continue with</span>
+                </div>
+                <div class="social-auth">
+                    <button class="btn btn-social btn-google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="btn btn-social btn-facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+                <div class="auth-switch">
+                    Already have an account? <a href="#" id="switchToLogin">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div id="createPostModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Create New Blog Post</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="createPostForm">
+                    <div class="form-group">
+                        <label for="postTitle">Post Title</label>
+                        <input type="text" id="postTitle" placeholder="Enter a compelling title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postCategory">Category</label>
+                        <select id="postCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="technology">Technology</option>
+                            <option value="lifestyle">Lifestyle</option>
+                            <option value="travel">Travel</option>
+                            <option value="food">Food</option>
+                            <option value="health">Health</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="postContent">Content</label>
+                        <div class="rich-text-toolbar">
+                            <button type="button" class="text-format" data-command="bold"><i class="fas fa-bold"></i></button>
+                            <button type="button" class="text-format" data-command="italic"><i class="fas fa-italic"></i></button>
+                            <button type="button" class="text-format" data-command="underline"><i class="fas fa-underline"></i></button>
+                            <button type="button" class="text-format" data-command="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
+                            <button type="button" class="text-format" data-command="insertOrderedList"><i class="fas fa-list-ol"></i></button>
+                            <button type="button" class="text-format" data-command="createLink"><i class="fas fa-link"></i></button>
+                            <button type="button" class="text-format" data-command="insertImage"><i class="fas fa-image"></i></button>
+                        </div>
+                        <div id="postContent" contenteditable="true" class="rich-text-editor"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="postTags">Tags (comma separated)</label>
+                        <input type="text" id="postTags" placeholder="e.g., javascript, web development, programming">
+                    </div>
+                    <div class="form-group">
+                        <label for="postImage">Featured Image</label>
+                        <input type="file" id="postImage" accept="image/*">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="previewPostBtn">Preview</button>
+                        <button type="submit" class="btn btn-primary">Publish Post</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single Post View (Hidden by default) -->
+    <div id="singlePostView" class="single-post-view hidden">
+        <div class="container">
+            <button id="backToHome" class="btn btn-outline back-btn"><i class="fas fa-arrow-left"></i> Back to Home</button>
+            <article class="single-post">
+                <header class="post-header">
+                    <h1 id="singlePostTitle">Post Title</h1>
+                    <div class="post-meta">
+                        <div class="author-info">
+                            <img src="https://via.placeholder.com/40" alt="Author" class="author-avatar">
+                            <div>
+                                <span class="author-name" id="singlePostAuthor">Author Name</span>
+                                <span class="post-date" id="singlePostDate">September 29, 2025</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="btn-action" id="likePostBtn"><i class="far fa-heart"></i> <span id="likeCount">0</span></button>
+                            <button class="btn-action" id="bookmarkPostBtn"><i class="far fa-bookmark"></i></button>
+                            <button class="btn-action" id="sharePostBtn"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                </header>
+                <div class="post-image">
+                    <img id="singlePostImage" src="https://via.placeholder.com/800x400" alt="Post Image">
+                </div>
+                <div class="post-content" id="singlePostContent">
+                    <!-- Post content will be loaded here -->
+                </div>
+                <footer class="post-footer">
+                    <div class="post-tags" id="singlePostTags">
+                        <!-- Tags will be loaded here -->
+                    </div>
+                </footer>
+            </article>
+            
+            <!-- Comments Section -->
+            <section class="comments-section">
+                <div class="comments-header">
+                    <h2>Comments <span id="commentsCount">(0)</span></h2>
+                    <button class="btn btn-primary" id="addCommentBtn">Add Comment</button>
+                </div>
+                
+                <div class="comment-form-container hidden" id="commentFormContainer">
+                    <form id="commentForm">
+                        <div class="form-group">
+                            <textarea id="commentText" placeholder="Share your thoughts..." rows="4" required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="cancelCommentBtn">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Post Comment</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="comments-list" id="commentsList">
+                    <!-- Comments will be dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-blog"></i> BlogSite</h3>
+                    <p>A modern blogging platform with interactive comments and real-time updates.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Lifestyle</a></li>
+                        <li><a href="#">Travel</a></li>
+                        <li><a href="#">Food</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get the latest posts and updates.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BlogSite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/blog.js"></script>
+    <script src="js/comments.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
